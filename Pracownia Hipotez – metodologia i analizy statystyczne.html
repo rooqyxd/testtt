@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="pl">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>
+			Metodologia i analizy statystyczne do prac dyplomowych, licencjatu, magisterki |
+			Pracownia Hipotez
+		</title>
+		<meta
+			name="description"
+			content="Metodologia i analizy statystyczne do prac dyplomowych: licencjat, magisterka, psychologia. SPSS, jamovi, JASP, wyniki w APA 7. Bezpłatna wycena."
+		/>
+		<meta
+			name="keywords"
+			content="analizy statystyczne, metodologia, prace dyplomowe, prace magisterskie, magisterka, licencjat, psychologia, SPSS, jamovi, JASP, APA 7"
+		/>
+		<meta name="robots" content="index, follow" />
+		<link rel="canonical" href="https://pracowniahipotez.example/" />
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="pl_PL" />
+		<meta
+			property="og:title"
+			content="Pracownia Hipotez – metodologia i analizy statystyczne"
+		/>
+		<meta
+			property="og:description"
+			content="Analizy w SPSS, jamovi i JASP do licencjatu, magisterki i badań z psychologii. Wyniki w APA 7."
+		/>
+		<link
+			rel="stylesheet"
+			href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap"
+		/>
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "ProfessionalService",
+				"name": "Pracownia Hipotez",
+				"description": "Metodologia i analizy statystyczne do prac dyplomowych, licencjatów, magisterek i badań z psychologii.",
+				"areaServed": "PL",
+				"serviceType": [
+					"Analizy statystyczne",
+					"Metodologia badań",
+					"Statystyka w psychologii"
+				],
+				"url": "https://pracowniahipotez.example/"
+			}
+		</script>
+		<script type="application/ld+json">
+			{
+				"@context": "https://schema.org",
+				"@type": "FAQPage",
+				"mainEntity": [
+					{
+						"@type": "Question",
+						"name": "Czy każda hipoteza musi zostać potwierdzona?",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Nie. Brak potwierdzenia hipotezy jest pełnoprawnym wynikiem badania. W pracy dyplomowej oceniana jest poprawność metody i interpretacji, a nie to, czy wyniki zgadzają się z oczekiwaniami."
+						}
+					},
+					{
+						"@type": "Question",
+						"name": "Czy robisz analizy statystyczne do licencjatu?",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Tak. Do licencjatu zwykle wystarczą testy różnic, korelacje i podstawowa regresja, dobrane do Twoich hipotez."
+						}
+					},
+					{
+						"@type": "Question",
+						"name": "Czy pomagasz przy magisterce z psychologii?",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Tak. Pracuję w SPSS, jamovi i JASP, a wyniki opisuję w formacie APA 7."
+						}
+					},
+					{
+						"@type": "Question",
+						"name": "Czy mogę zamówić także dyskusję wyników?",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Tak, dyskusja jest opcjonalną usługą. Opieram ją na wynikach analiz i literaturze z Twojej pracy."
+						}
+					},
+					{
+						"@type": "Question",
+						"name": "Ile kosztuje analiza statystyczna do pracy?",
+						"acceptedAnswer": {
+							"@type": "Answer",
+							"text": "Cena zależy od liczby hipotez i stanu danych. Po opisie problemu dostajesz stałą wycenę."
+						}
+					}
+				]
+			}
+		</script>
+		<style>
+			:root {
+				--bg: #fbfaff;
+				--panel: #efecfa;
+				--ink: #1d1635;
+				--muted: #5a5276;
+				--accent: #0b7f82;
+				--accent-ink: #fff;
+				--mark: #ffd166;
+				--line: #d6d0ea;
+				box-sizing: border-box;
+				padding-top: env(safe-area-inset-top, 0px);
+				padding-bottom: env(safe-area-inset-bottom, 0px);
+			}
+			@media (prefers-color-scheme: dark) {
+				:root:not([data-theme="light"]) {
+					--bg: #150f27;
+					--panel: #211a3a;
+					--ink: #f0ecfb;
+					--muted: #b0a8cc;
+					--accent: #4fd1c5;
+					--accent-ink: #150f27;
+					--mark: #e0b341;
+					--line: #382f58;
+				}
+			}
+			:root[data-theme="dark"] {
+				--bg: #150f27;
+				--panel: #211a3a;
+				--ink: #f0ecfb;
+				--muted: #b0a8cc;
+				--accent: #4fd1c5;
+				--accent-ink: #150f27;
+				--mark: #e0b341;
+				--line: #382f58;
+			}
+			html {
+				scroll-padding-top: env(safe-area-inset-top, 0px);
+				scroll-behavior: smooth;
+			}
+			* {
+				box-sizing: border-box;
+			}
+			body {
+				margin: 0;
+				background: var(--bg);
+				color: var(--ink);
+				font:
+					400 1.0625rem/1.65 "Source Sans 3",
+					system-ui,
+					sans-serif;
+				overflow-wrap: break-word;
+			}
+			h1,
+			h2,
+			h3 {
+				font-family: Sora, "Source Sans 3", system-ui, sans-serif;
+				line-height: 1.15;
+				margin: 0;
+				letter-spacing: -0.015em;
+			}
+			a {
+				color: inherit;
+			}
+			:focus-visible {
+				outline: 3px solid var(--accent);
+				outline-offset: 3px;
+			}
+			.wrap {
+				max-width: 1040px;
+				margin: 0 auto;
+				padding: 0 1.25rem;
+			}
+			.top {
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+				gap: 1rem;
+				padding: 1rem 0;
+			}
+			.logo {
+				font:
+					700 1.2rem Sora,
+					sans-serif;
+				padding: 1rem;
+				text-decoration: none;
+			}
+			.logo b {
+				background: var(--mark);
+				color: #1d1635;
+				padding: 0 0.3rem;
+				border-radius: 3px;
+			}
+			nav {
+				display: flex;
+				gap: 1.25rem;
+				align-items: center;
+				font-weight: 600;
+				font-size: 0.95rem;
+			}
+			nav a {
+				text-decoration: none;
+			}
+			.btn {
+				display: inline-block;
+				background: var(--accent);
+				color: var(--accent-ink);
+				padding: 0.75rem 1.3rem;
+				border-radius: 8px;
+				font-weight: 600;
+				text-decoration: none;
+			}
+			h1 {
+				font-size: clamp(2.1rem, 5.5vw, 3.8rem);
+				font-weight: 700;
+				max-width: 46rem;
+				margin: 2.5rem 0 1rem;
+			}
+			.sub {
+				color: var(--muted);
+				max-width: 42rem;
+				font-size: 1.15rem;
+				margin: 0 0 1rem;
+			}
+			.ask {
+				max-width: 42rem;
+				font-size: 1.15rem;
+				font-weight: 600;
+				margin: 0 0 1.5rem;
+			}
+			section {
+				padding: 3.5rem 0;
+			}
+			section > .wrap > h2,
+			.two h2 {
+				font-size: clamp(1.6rem, 3.4vw, 2.3rem);
+				max-width: 34rem;
+				margin-bottom: 0.75rem;
+			}
+			.steps {
+				list-style: none;
+				padding: 0;
+				margin: 2rem 0 0;
+				border-left: 3px solid var(--accent);
+				max-width: 46rem;
+			}
+			.steps li {
+				padding: 0 0 1.5rem 1.5rem;
+				position: relative;
+			}
+			.steps li::before {
+				content: "";
+				position: absolute;
+				left: -9px;
+				top: 0.5rem;
+				width: 15px;
+				height: 15px;
+				border-radius: 50%;
+				background: var(--accent);
+			}
+			.steps strong {
+				display: block;
+				font:
+					700 1.15rem Sora,
+					sans-serif;
+				margin-bottom: 0.2rem;
+			}
+			.steps span {
+				color: var(--muted);
+			}
+			.steps li.opt2::before {
+				background: var(--bg);
+				border: 3px solid var(--accent);
+			}
+			.cols {
+				display: grid;
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+				margin: 1rem 0 0;
+			}
+			.cols article {
+				padding: 0 1.5rem;
+			}
+			.cols article:first-child {
+				padding-left: 0;
+			}
+			.cols article + article {
+				border-left: 1px solid var(--line);
+			}
+			.cols h3 {
+				font-size: 1.3rem;
+				margin-bottom: 0.6rem;
+			}
+			.cols p {
+				color: var(--muted);
+				margin: 0.5rem 0;
+			}
+			.cols ul {
+				padding-left: 1.1rem;
+				margin: 0.6rem 0 0;
+			}
+			.psy {
+				background: var(--panel);
+			}
+			.tags {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.5rem;
+				padding: 0;
+				list-style: none;
+				margin: 1.25rem 0 0;
+			}
+			.tags li {
+				border: 1px solid var(--ink);
+				border-radius: 99px;
+				padding: 0.25rem 0.85rem;
+				font-weight: 600;
+				font-size: 0.95rem;
+			}
+			.two {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 2.5rem;
+			}
+			details {
+				border-bottom: 1px solid var(--line);
+				padding: 1rem 0;
+			}
+			summary {
+				cursor: pointer;
+				font:
+					600 1.1rem Sora,
+					sans-serif;
+				list-style: none;
+				display: flex;
+				justify-content: space-between;
+				gap: 1rem;
+			}
+			summary::after {
+				content: "+";
+				font-size: 1.4rem;
+				line-height: 1;
+			}
+			details[open] summary::after {
+				content: "–";
+			}
+			details p {
+				color: var(--muted);
+				margin: 0.6rem 0 0;
+				max-width: 42rem;
+			}
+			.end {
+				text-align: center;
+			}
+			.end h2 {
+				margin: 0 auto 0.75rem;
+			}
+			.end p {
+				color: var(--muted);
+				margin: 0 auto 1.5rem;
+				max-width: 30rem;
+			}
+			footer {
+				border-top: 1px solid var(--line);
+				padding: 1.5rem 0 2.5rem;
+				color: var(--muted);
+				font-size: 0.9rem;
+			}
+			@media (max-width: 900px) {
+				.cols {
+					grid-template-columns: 1fr 1fr;
+				}
+				.cols article:nth-child(3) {
+					grid-column: 1/-1;
+					border-left: 0;
+					padding-left: 0;
+					margin-top: 2rem;
+				}
+				.cols article:nth-child(2) {
+					padding-right: 0;
+				}
+			}
+			@media (max-width: 720px) {
+				nav a:not(.btn) {
+					display: none;
+				}
+				.cols {
+					grid-template-columns: 1fr;
+				}
+				.cols article,
+				.cols article:nth-child(n) {
+					padding: 1.25rem 0;
+					margin: 0;
+					border-left: 0;
+					border-top: 1px solid var(--line);
+				}
+				.two {
+					grid-template-columns: 1fr;
+					gap: 1rem;
+				}
+				h1 {
+					margin-top: 1.5rem;
+				}
+			}
+			.form {
+				max-width: 640px;
+				margin: 1.75rem auto 0;
+				text-align: left;
+				display: grid;
+				gap: 1rem;
+			}
+			.fr {
+				display: grid;
+				grid-template-columns: 1fr 1fr;
+				gap: 1rem;
+			}
+			.form label {
+				display: block;
+				font-weight: 600;
+				font-size: 0.95rem;
+			}
+			.form input,
+			.form select,
+			.form textarea {
+				display: block;
+				width: 100%;
+				margin-top: 0.3rem;
+				padding: 0.7rem 0.8rem;
+				border: 2px solid var(--line);
+				border-radius: 8px;
+				background: var(--bg);
+				color: var(--ink);
+				font: inherit;
+				font-weight: 400;
+			}
+			.form textarea {
+				min-height: 8rem;
+				resize: vertical;
+			}
+			.form .chk {
+				display: flex;
+				gap: 0.6rem;
+				align-items: flex-start;
+				font-weight: 400;
+				font-size: 0.9rem;
+				color: var(--muted);
+			}
+			.form .chk input {
+				width: auto;
+				margin-top: 0.3rem;
+			}
+			.form button {
+				border: 0;
+				cursor: pointer;
+				font: inherit;
+				font-weight: 600;
+				justify-self: start;
+			}
+			.hp {
+				position: absolute;
+				left: -9999px;
+			}
+			#st {
+				margin: 0;
+				min-height: 1.5rem;
+				color: var(--accent);
+				font-weight: 600;
+			}
+			@media (max-width: 720px) {
+				.fr {
+					grid-template-columns: 1fr;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<header>
+			<div class="wrap top">
+				<a class="logo" href="#">Pracownia <b>Hipotez</b></a>
+				<nav aria-label="Główna nawigacja">
+					<a href="#jak-pracuje">Jak pracuję</a><a href="#oferta">Oferta</a
+					><a href="#faq">Pytania</a><a class="btn" href="#kontakt">Wycena</a>
+				</nav>
+			</div>
+		</header>
+		<main>
+			<div class="wrap">
+				<h1>Metodologia i analizy statystyczne</h1>
+				<p class="sub">
+					Analizy do prac dyplomowych: licencjatu, magisterki i badań z psychologii. W
+					większości prac wykorzystuje się co najmniej dwa narzędzia standaryzowane i
+					weryfikuje 4–6 hipotez.
+				</p>
+				<p class="ask">
+					Czy masz już wybrane narzędzia? Jeśli nie, mogę pomóc. Jeśli wszystko jest już
+					zaakceptowane, wyślij do wyceny :)
+				</p>
+				<a class="btn" href="#kontakt">Wyślij do wyceny</a>
+			</div>
+
+			<section id="jak-pracuje">
+				<div class="wrap">
+					<h2>Jak wygląda praca nad Twoją analizą</h2>
+					<ol class="steps">
+						<li>
+							<strong>Przenoszę bazę do SPSS i sprawdzam dane</strong
+							><span
+								>Szukam braków oraz błędnie lub niepełnie uzupełnionych odpowiedzi,
+								zanim cokolwiek policzę.</span
+							>
+						</li>
+						<li>
+							<strong>Rekoduję i liczę wyniki skal</strong
+							><span
+								>Jeśli kwestionariusz tego wymaga, najpierw rekoduję pozycje, a
+								potem liczę wyniki zgodnie z kluczami.</span
+							>
+						</li>
+						<li>
+							<strong>Statystyki opisowe i normalność rozkładu</strong
+							><span
+								>Opisuję badane zmienne i sprawdzam rozkłady, bo od tego zależy
+								wybór testów.</span
+							>
+						</li>
+						<li>
+							<strong>Analizy pod Twoje hipotezy</strong
+							><span
+								>Dla każdej hipotezy dobieram odpowiedni test i sprawdzam jego
+								założenia.</span
+							>
+						</li>
+						<li>
+							<strong>Opis wyników w APA 7</strong
+							><span
+								>Dostajesz tabele i tekst w formacie APA 7, gotowe do wklejenia do
+								pracy.</span
+							>
+						</li>
+						<li class="opt2">
+							<strong>Dyskusja wyników (opcjonalnie)</strong
+							><span
+								>Mogę też napisać dyskusję na podstawie wyników i Twojej
+								literatury.</span
+							>
+						</li>
+						<li>
+							<strong>Wysyłam bazę i raport</strong
+							><span
+								>Na koniec dostajesz bazę danych z programu statystycznego oraz
+								raport z analizy wyników.</span
+							>
+						</li>
+					</ol>
+				</div>
+			</section>
+
+			<section id="oferta" class="psy">
+				<div class="wrap">
+					<h2>Analizy statystyczne do prac dyplomowych</h2>
+					<div class="cols">
+						<article>
+							<h3>Licencjat</h3>
+							<p>Zwykle to kilka hipotez i ankieta. Porządkuję je i liczę.</p>
+							<ul>
+								<li>testy t i ANOVA</li>
+								<li>korelacje</li>
+								<li>proste regresje</li>
+							</ul>
+						</article>
+						<article>
+							<h3>Magisterka</h3>
+							<p>
+								Prace magisterskie wymagają dokładniejszego opisu metod i
+								sprawdzenia założeń.
+							</p>
+							<ul>
+								<li>regresja wielokrotna i logistyczna</li>
+								<li>mediacja i moderacja</li>
+								<li>analiza mocy i wielkość próby</li>
+							</ul>
+						</article>
+						<article>
+							<h3>Psychologia</h3>
+							<p>
+								Kwestionariusze, małe próby i raportowanie wielkości efektu zgodnie
+								z APA 7.
+							</p>
+							<ul>
+								<li>alfa Cronbacha</li>
+								<li>analiza czynnikowa</li>
+								<li>testy nieparametryczne</li>
+							</ul>
+						</article>
+					</div>
+					<p style="margin: 2rem 0 0">
+						Pracuję głównie w SPSS, ale korzystam też z jamovi i JASP.
+					</p>
+					<ul class="tags">
+						<li>SPSS</li>
+						<li>jamovi</li>
+						<li>JASP</li>
+						<li>APA 7</li>
+					</ul>
+				</div>
+			</section>
+
+			<section id="faq">
+				<div class="wrap">
+					<h2>Najczęstsze pytania</h2>
+					<details>
+						<summary>Czy każda hipoteza musi zostać potwierdzona?</summary>
+						<p>
+							Nie. Brak potwierdzenia hipotezy jest pełnoprawnym wynikiem badania. W
+							pracy dyplomowej oceniana jest poprawność metody i interpretacji, a nie
+							to, czy wyniki zgadzają się z oczekiwaniami.
+						</p>
+					</details>
+					<details>
+						<summary>Czy robisz analizy statystyczne do licencjatu?</summary>
+						<p>
+							Tak. Do licencjatu zwykle wystarczą testy różnic, korelacje i podstawowa
+							regresja, dobrane do Twoich hipotez.
+						</p>
+					</details>
+					<details>
+						<summary>Czy pomagasz przy magisterce z psychologii?</summary>
+						<p>
+							Tak. Pracuję w SPSS, jamovi i JASP, a wyniki opisuję w formacie APA 7.
+						</p>
+					</details>
+					<details>
+						<summary>Czy mogę zamówić także dyskusję wyników?</summary>
+						<p>
+							Tak, dyskusja jest opcjonalną usługą. Opieram ją na wynikach analiz i
+							literaturze z Twojej pracy.
+						</p>
+					</details>
+					<details>
+						<summary>Ile kosztuje analiza statystyczna do pracy?</summary>
+						<p>
+							Cena zależy od liczby hipotez i stanu danych. Po opisie problemu
+							dostajesz stałą wycenę.
+						</p>
+					</details>
+				</div>
+			</section>
+
+			<section id="kontakt" class="end psy">
+				<div class="wrap">
+					<h2>Opisz swoją pracę, a policzę, co się da</h2>
+					<p>Wycena jest bezpłatna. Odpowiem na podany adres e-mail.</p>
+					<form
+						class="form"
+						id="f"
+						action="https://api.web3forms.com/submit"
+						method="POST"
+					>
+						<input
+							type="hidden"
+							name="access_key"
+							value="6e7bb78b-c76f-4844-8465-a54899ff0361"
+						/>
+
+						<div class="fr">
+							<label>
+								Imię
+								<input name="name" autocomplete="given-name" required />
+							</label>
+
+							<label>
+								E-mail
+								<input name="email" type="email" autocomplete="email" required />
+							</label>
+						</div>
+
+						<div class="fr">
+							<label>
+								Rodzaj pracy
+								<select name="praca">
+									<option>Licencjat</option>
+									<option>Magisterka</option>
+									<option>Inna praca</option>
+								</select>
+							</label>
+
+							<label>
+								Kierunek
+								<input name="kierunek" placeholder="np. psychologia" />
+							</label>
+						</div>
+
+						<label>
+							Czy masz już wybrane narzędzia?
+							<select name="narzedzia">
+								<option>Tak, wszystko jest zaakceptowane</option>
+								<option>Częściowo</option>
+								<option>Nie, potrzebuję pomocy</option>
+							</select>
+						</label>
+
+						<label>
+							Wiadomość
+							<textarea
+								name="message"
+								placeholder="Ile osób było w badaniu, jakich narzędzi używasz, ile masz hipotez, jaki termin."
+								required
+							></textarea>
+						</label>
+
+						<input
+							class="hp"
+							name="website"
+							tabindex="-1"
+							autocomplete="off"
+							aria-hidden="true"
+						/>
+
+						<label class="chk">
+							<input type="checkbox" name="zgoda" value="Tak" required />
+							Wyrażam zgodę na przetwarzanie moich danych w celu odpowiedzi na to
+							zapytanie.
+						</label>
+						<div class="h-captcha" data-captcha="true"></div>
+						<button class="btn" type="submit">Wyślij zapytanie</button>
+
+						<p id="st" role="status"></p>
+					</form>
+				</div>
+			</section>
+		</main>
+		<footer>
+			<div class="wrap">
+				© 2026 Pracownia Hipotez, jednoosobowa działalność gospodarcza. Metodologia i
+				analizy statystyczne do prac dyplomowych.
+			</div>
+		</footer>
+		<script src="https://web3forms.com/client/script.js" async defer></script>
+
+		<script>
+			(() => {
+				const form = document.getElementById("f");
+				const submitBtn = form.querySelector('button[type="submit"]');
+				const statusMessage = document.getElementById("st");
+
+				form.addEventListener("submit", async (e) => {
+					e.preventDefault();
+					statusMessage.textContent = "";
+
+					if (!form.reportValidity()) return;
+
+					if (form.elements.website.value.trim()) return;
+
+					const formData = new FormData(form);
+					const captchaToken = formData.get("h-captcha-response");
+
+					if (typeof captchaToken !== "string" || !captchaToken.trim()) {
+						statusMessage.textContent =
+							"Zaznacz pole hCaptcha i potwierdź, że nie jesteś robotem.";
+						return;
+					}
+
+					const originalText = submitBtn.textContent;
+
+					submitBtn.textContent = "Wysyłanie…";
+					submitBtn.disabled = true;
+
+					try {
+						const response = await fetch(form.action, {
+							method: "POST",
+							body: formData,
+						});
+
+						const data = await response.json();
+
+						if (response.ok && data.success) {
+							statusMessage.textContent =
+								"Wiadomość została wysłana. Dziękuję za kontakt!";
+							form.reset();
+						} else {
+							statusMessage.textContent =
+								"Nie udało się wysłać wiadomości. Spróbuj ponownie.";
+							console.error("Odpowiedź Web3Forms:", data);
+						}
+					} catch (error) {
+						statusMessage.textContent =
+							"Wystąpił problem z połączeniem. Spróbuj ponownie za chwilę.";
+						console.error("Błąd wysyłania formularza:", error);
+					} finally {
+						if (window.hcaptcha) {
+							window.hcaptcha.reset();
+						}
+
+						submitBtn.textContent = originalText;
+						submitBtn.disabled = false;
+					}
+				});
+			})();
+		</script>
+	</body>
+</html>
